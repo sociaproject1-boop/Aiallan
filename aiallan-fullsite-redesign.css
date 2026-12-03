@@ -155,3 +155,28 @@ button,a,input{ -webkit-tap-highlight-color:transparent}
  #adminModal .admin-modal-box{padding:18px 14px 26px!important}
 }
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
+
+/* True depth treatment for live-rendered catalog elements. */
+.v-home-card,.v-grid-card,.v-home-category-card,.v-product-thumb,.v-feature-media,.v-product-main-image{
+ transform-style:preserve-3d!important;perspective:1200px!important;will-change:transform;
+}
+.v-home-card,.v-grid-card{position:relative!important;isolation:isolate!important;cursor:pointer!important}
+.v-home-card:after,.v-grid-card:after,.v-home-category-card:after{
+ content:"";position:absolute;inset:0;pointer-events:none;opacity:0;z-index:5;
+ background:linear-gradient(125deg,rgba(255,255,255,.32),transparent 38%,rgba(104,115,94,.08) 72%,transparent);
+ transition:opacity .3s ease;
+}
+.v-home-card.is-3d-hover:after,.v-grid-card.is-3d-hover:after,.v-home-category-card.is-3d-hover:after{opacity:1}
+.v-home-card .v-card-image,.v-grid-card .v-card-image{overflow:hidden!important;transform:translateZ(0)}
+.v-home-card .v-card-info,.v-grid-card .v-card-info{transform:translateZ(18px);position:relative;z-index:2}
+.v-home-category-card{position:relative!important;overflow:hidden!important;transition:transform .35s ease,box-shadow .35s ease!important;box-shadow:0 12px 35px rgba(25,30,22,.08)!important}
+.v-home-category-card img{transition:transform .7s cubic-bezier(.2,.7,.2,1)!important}
+.v-home-category-card:hover img{transform:scale(1.07)!important}
+.v-product-main-image{transform:perspective(1400px) rotateY(-1deg)!important;transition:transform .4s ease,box-shadow .4s ease!important;box-shadow:var(--af-shadow)!important}
+.v-product-main-image:hover{transform:perspective(1400px) rotateY(0deg) translateY(-3px)!important}
+.v-product-thumb{transition:transform .25s ease,box-shadow .25s ease!important}
+.v-product-thumb:hover{transform:translateY(-5px) rotateX(5deg)!important;box-shadow:0 12px 22px rgba(20,24,18,.12)!important}
+.v-feature-media{position:relative!important;transform:perspective(1600px) rotateY(1.2deg)!important;box-shadow:0 25px 70px rgba(26,30,23,.12)!important}
+.v-page{transform-style:preserve-3d}
+@media(hover:none){.v-home-card,.v-grid-card,.v-home-category-card{transform:none!important}}

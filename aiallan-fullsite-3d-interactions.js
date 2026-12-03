@@ -6,7 +6,7 @@
  if(reduce||touch)return;
  const selectors='.v-home-card,.v-grid-card,.v-home-category-card,.v-product-thumb';
  function bind(root){
-  (root||document).querySelectorAll(selectors+':not([data-af-3d])').forEach(el=>{
+  (root||document).querySelectorAll(selectors+':not([data-af3d])').forEach(el=>{
    el.dataset.af3d='1';
    el.addEventListener('pointermove',e=>{
     if(e.pointerType!=='mouse')return;
